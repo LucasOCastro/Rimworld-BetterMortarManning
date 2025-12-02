@@ -76,9 +76,9 @@ namespace BetterMortarManning
 
         private static void NotifySuccess(List<CompMannable> selectedMortars)
         {
-            if (selectedMortars.Count == 0)
-                return;
-            
+            // if (selectedMortars.Count == 0)
+            // return;
+
             // TODO Select or point to the chosen pawns
         }
         
@@ -89,9 +89,9 @@ namespace BetterMortarManning
 
             var targets = new LookTargets(failedMortars.Select(m => m.parent));
             string message = failedMortars.Count == 1 ?
-                "CrazyMalk_NoFreePawnsToMan" :
-                "CrazyMalk_NoFreePawnsToManPlural";
-            Messages.Message(message.Translate(), targets, MessageTypeDefOf.RejectInput, false);
+                "CrazyMalk_NoFreePawnsToMan".Translate() :
+                "CrazyMalk_NoFreePawnsToManPlural".Translate(failedMortars.Count);
+            Messages.Message(message, targets, MessageTypeDefOf.RejectInput, false);
         }
     }
 }
