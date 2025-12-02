@@ -33,10 +33,8 @@ public class Command_VerbAreaTarget : Command_VerbTarget
         var targetCells = GetTargetCells(from, to, group).ToList();
         for (int i = 0; i < group.Count; i++)
         {
-            var targetCell = targetCells[i];
-            var verb = group[i].verb;
-            var turret = (Building_Turret)verb.caster;
-            turret.OrderAttack(new(targetCell));
+            var turret = group[i].verb.caster as Building_Turret;
+            turret?.OrderAttack(new(targetCells[i]));
         }
     }
 

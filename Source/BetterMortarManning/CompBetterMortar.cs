@@ -20,25 +20,30 @@ namespace BetterMortarManning
             if (parent.Faction != Faction.OfPlayer)
                 yield break;
 
-            if (!Mannable.MannedNow)
-                yield return GenManAllCommand();
-            else
+            if (Mannable.MannedNow)
                 yield return GenAttackAreaCommand();
+            else
+                yield return GenManAllCommand();
         }
 
         private Gizmo GenAttackAreaCommand()
         {
-            var turret = (Building_Turret)parent;
+            var turret = parent as Building_Turret;
             var command = new Command_VerbAreaTarget
             {
                 icon = AreaAttackIcon.Texture,
                 defaultLabel = "CrazyMalk_CommandAttackArea".Translate(),
                 defaultDesc = "CrazyMalk_CommandAttackAreaDesc".Translate(),
-                verb = turret.AttackVerb,
+                verb = turret?.AttackVerb,
                 drawRadius = false,
                 requiresAvailableVerb = false
             };
-            if (!MortarUtility.CanShoot(turret))
+            
+            if (turret == null)
+            {
+                command.Disable();
+            }
+            else if (!MortarUtility.CanShoot(turret))
             {
                 command.Disable("CannotFire".Translate() + ": " + "Roofed".Translate().CapitalizeFirst());
             }
