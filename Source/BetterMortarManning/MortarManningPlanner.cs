@@ -30,6 +30,7 @@ namespace BetterMortarManning
                 var pawn = GetClosestFreePawnToMortar(mortar, busyPawns);
                 if (pawn == null)
                 {
+                    // TODO why am i checking this here and not outside? Can this allow me to man enemy mortars?
                     if (mortar.parent.Faction == Faction.OfPlayer)
                         failedMortars.Add(mortar);
                     continue;
@@ -39,10 +40,10 @@ namespace BetterMortarManning
                     successfulMortars.Add(mortar);
                 
                 busyPawns.Add(pawn);
-                MortarUtility.CommandMan(mortar, pawn);
+                ManningUtility.MakePawnManTurret(pawn, mortar);
             }
 
-            NotifySuccess(successfulMortars);
+            // NotifySuccess(successfulMortars);
             NotifyFail(failedMortars);
             PlaySound(successfulMortars.Count > 0);
             
@@ -63,7 +64,7 @@ namespace BetterMortarManning
         {
             var pawns = mortar.parent.Map.mapPawns.SpawnedPawnsInFaction(mortar.parent.Faction);
             return pawns
-                .Where(p => !busy.Contains(p) && MortarUtility.CanMan(mortar, p))
+                .Where(p => !busy.Contains(p) && ManningUtility.PawnCanManTurret(p, mortar))
                 .OrderBy(p => p.Position.DistanceToSquared(mortar.parent.Position))
                 .FirstOrDefault();
         }
@@ -72,14 +73,6 @@ namespace BetterMortarManning
         {
             var sound = success ? SoundDefOf.Tick_High : SoundDefOf.Crunch;
             sound.PlayOneShotOnCamera();
-        }
-
-        private static void NotifySuccess(List<CompMannable> selectedMortars)
-        {
-            // if (selectedMortars.Count == 0)
-            // return;
-
-            // TODO Select or point to the chosen pawns
         }
         
         private static void NotifyFail(List<CompMannable> failedMortars)

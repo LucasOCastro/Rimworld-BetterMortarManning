@@ -19,7 +19,7 @@ public static class RectUtility
     }
 
     // Maybe consider the target range for each cell
-    public static IEnumerable<IntVec3> GetGridCells(this CellRect rect, int count)
+    public static IEnumerable<IntVec3> GetGridCells(CellRect rect, int count)
     {
         // If the rect is smaller than the count, return all cells
         var cells = rect.Cells.ToList();
