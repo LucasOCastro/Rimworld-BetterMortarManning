@@ -52,38 +52,40 @@ public static class MortarManningPlanner
         ListPool<CompMannable>.Release(failedMortars);
         ListPool<CompMannable>.Release(selectedMortars);
     }
-        
-    private static IEnumerable<CompMannable> GetSelectedMortars()
-    {
-        foreach (var thing in Find.Selector.SelectedObjects.OfType<ThingWithComps>())
-            if (thing.TryGetComp(out CompMannable mannable))
-                yield return mannable;
-    }
+    
+    private static IEnumerable<CompMannable> GetSelectedMortars() =>
+        Find.Selector.SelectedObjects
+            .OfType<ThingWithComps>()
+            .Select(t => t.GetComp<CompMannable>())
+            .Where(m => m != null);
 
-    private static Pawn? GetClosestFreePawnToMortar(CompMannable mortar, HashSet<Pawn> busy)
-    {
-        var pawns = mortar.parent.Map.mapPawns.SpawnedPawnsInFaction(mortar.parent.Faction);
-        return pawns
+    private static Pawn? GetClosestFreePawnToMortar(CompMannable mortar, HashSet<Pawn> busy) =>
+        mortar.parent.Map.mapPawns.SpawnedPawnsInFaction(mortar.parent.Faction)
             .Where(p => !busy.Contains(p) && ManningUtility.PawnCanManTurret(p, mortar))
             .OrderBy(p => p.Position.DistanceToSquared(mortar.parent.Position))
             .FirstOrDefault();
-    }
+
+    private static IEnumerable<CompMannable> GetSelectedMortars() =>
+        Find.Selector.SelectedObjects
+            .OfType<ThingWithComps>()
+            .Select(t => t.GetComp<CompMannable>())
+            .Where(m => m != null && m.ParentTurretCanShoot());
 
     private static void PlaySound(bool success)
     {
         var sound = success ? SoundDefOf.Tick_High : SoundDefOf.Crunch;
         sound.PlayOneShotOnCamera();
     }
-        
+    
     private static void NotifyFail(List<CompMannable> failedMortars)
     {
         if (failedMortars.Count == 0)
             return;
 
         var targets = new LookTargets(failedMortars.Select(m => m.parent));
-        string message = failedMortars.Count == 1 ?
-            "CrazyMalk_NoFreePawnsToMan".Translate() :
-            "CrazyMalk_NoFreePawnsToManPlural".Translate(failedMortars.Count);
+        string message = failedMortars.Count == 1
+            ? "CrazyMalk_NoFreePawnsToMan".Translate()
+            : "CrazyMalk_NoFreePawnsToManPlural".Translate(failedMortars.Count);
         Messages.Message(message, targets, MessageTypeDefOf.RejectInput, false);
     }
 }

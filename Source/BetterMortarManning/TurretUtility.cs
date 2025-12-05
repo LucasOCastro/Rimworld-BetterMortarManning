@@ -30,5 +30,6 @@ public static class TurretUtility
     {
         public static CanShootResult Passed => new(true, "");
         public static CanShootResult Failed(string reason) => new(false, $"{"CannotFire".Translate()}: {reason}");
+        public static implicit operator bool(CanShootResult result) => result.Result;
     }
 }
