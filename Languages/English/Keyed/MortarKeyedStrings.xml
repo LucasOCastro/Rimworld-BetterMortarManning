@@ -2,10 +2,10 @@
 
 <LanguageData>
     <CrazyMalk_CommandManAll>Man All</CrazyMalk_CommandManAll>
-    <CrazyMalk_CommandManAllDesc>Assign a pawn for each selected mortar</CrazyMalk_CommandManAllDesc>
-    <CrazyMalk_NoFreePawnsToMan>No pawn is available to man this mortar</CrazyMalk_NoFreePawnsToMan>
-    <CrazyMalk_NoFreePawnsToManPlural>No pawns are available to man {0} mortars</CrazyMalk_NoFreePawnsToManPlural>
+    <CrazyMalk_CommandManAllDesc>Automatically assign a pawn for each selected weapon</CrazyMalk_CommandManAllDesc>
+    <CrazyMalk_NoFreePawnsToMan>No pawn is available to man this weapon</CrazyMalk_NoFreePawnsToMan>
+    <CrazyMalk_NoFreePawnsToManPlural>No pawns are available to man {0} weapons</CrazyMalk_NoFreePawnsToManPlural>
     
     <CrazyMalk_CommandAttackArea>Attack Area</CrazyMalk_CommandAttackArea>
-    <CrazyMalk_CommandAttackAreaDesc>Fire the mortar at the area.</CrazyMalk_CommandAttackAreaDesc>
+    <CrazyMalk_CommandAttackAreaDesc>Fire the weapons at the area.</CrazyMalk_CommandAttackAreaDesc>
 </LanguageData>
