@@ -43,7 +43,7 @@ public static class MortarManningPlanner
             ManningUtility.MakePawnManTurret(pawn, mortar);
         }
 
-        // NotifySuccess(successfulMortars);
+        NotifySuccess(successfulMortars);
         NotifyFail(failedMortars);
         PlaySound(successfulMortars.Count > 0);
             
@@ -65,16 +65,22 @@ public static class MortarManningPlanner
             .OrderBy(p => p.Position.DistanceToSquared(mortar.parent.Position))
             .FirstOrDefault();
 
-    private static IEnumerable<CompMannable> GetSelectedMortars() =>
-        Find.Selector.SelectedObjects
-            .OfType<ThingWithComps>()
-            .Select(t => t.GetComp<CompMannable>())
-            .Where(m => m != null && m.ParentTurretCanShoot());
-
     private static void PlaySound(bool success)
     {
         var sound = success ? SoundDefOf.Tick_High : SoundDefOf.Crunch;
         sound.PlayOneShotOnCamera();
+    }
+
+    private static void NotifySuccess(List<CompMannable> successfulMortars)
+    {
+        if (successfulMortars.Count == 0)
+            return;
+        
+        var targets = new LookTargets(successfulMortars.Select(m => m.parent));
+        string message = successfulMortars.Count == 1
+            ? "CrazyMalk_SuccessfullyManned".Translate()
+            : "CrazyMalk_SuccessfullyMannedPlural".Translate(successfulMortars.Count);
+        Messages.Message(message, targets, MessageTypeDefOf.PositiveEvent, false);
     }
     
     private static void NotifyFail(List<CompMannable> failedMortars)
