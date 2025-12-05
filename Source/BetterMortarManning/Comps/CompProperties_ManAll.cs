@@ -1,14 +1,13 @@
 ﻿using JetBrains.Annotations;
 using Verse;
 
-namespace BetterMortarManning.Comps
+namespace BetterMortarManning.Comps;
+
+[UsedImplicitly]
+public class CompProperties_ManAll : CompProperties
 {
-    [UsedImplicitly]
-    public class CompProperties_ManAll : CompProperties
+    public CompProperties_ManAll()
     {
-        public CompProperties_ManAll()
-        {
-            compClass = typeof(CompManAll);
-        }
+        compClass = typeof(CompManAll);
     }
 }

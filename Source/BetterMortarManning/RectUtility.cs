@@ -33,7 +33,6 @@ public static class RectUtility
             yield break;
         }
         
-        
         // Calculate the rectangle bounds
         int minX = rect.minX;
         int maxX = rect.maxX;
