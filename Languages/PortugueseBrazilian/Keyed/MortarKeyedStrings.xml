@@ -2,10 +2,12 @@
 
 <LanguageData>
     <CrazyMalk_CommandManAll>Operar Todos</CrazyMalk_CommandManAll>
-    <CrazyMalk_CommandManAllDesc>Arrume um colono para operar cada morteiro</CrazyMalk_CommandManAllDesc>
-    <CrazyMalk_NoFreePawnsToMan>Nenhum colono disponível para operar esse morteiro</CrazyMalk_NoFreePawnsToMan>
-    <CrazyMalk_NoFreePawnsToManPlural>Sem colonos disponíveis para operar os morteiros</CrazyMalk_NoFreePawnsToManPlural>
+    <CrazyMalk_CommandManAllDesc>Encontre um colono automaticamente para operar cada arma selecionada</CrazyMalk_CommandManAllDesc>
+    <CrazyMalk_NoFreePawnsToMan>Nenhum colono disponível para operar essa arma</CrazyMalk_NoFreePawnsToMan>
+    <CrazyMalk_NoFreePawnsToManPlural>Sem colonos disponíveis para operar {0} armas</CrazyMalk_NoFreePawnsToManPlural>
+    <CrazyMalk_SuccessfullyManned>Colono alocado para operar essa arma</CrazyMalk_SuccessfullyManned>
+    <CrazyMalk_SuccessfullyMannedPlural>Alocou colonos para {0} armas</CrazyMalk_SuccessfullyMannedPlural>
 
     <CrazyMalk_CommandAttackArea>Atacar Área</CrazyMalk_CommandAttackArea>
-    <CrazyMalk_CommandAttackAreaDesc>Disparar os morteiros na área..</CrazyMalk_CommandAttackAreaDesc>
+    <CrazyMalk_CommandAttackAreaDesc>Disparar as armas na área.</CrazyMalk_CommandAttackAreaDesc>
 </LanguageData>

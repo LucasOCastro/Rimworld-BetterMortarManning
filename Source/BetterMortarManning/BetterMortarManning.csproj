@@ -58,13 +58,18 @@
         </Reference>
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="Building_TurretGun_Reflector.cs" />
         <Compile Include="Command_VerbAreaTarget.cs" />
-        <Compile Include="CompProperties_BetterMortar.cs" />
-        <Compile Include="CompBetterMortar.cs" />
+        <Compile Include="Comps\CompAreaTarget.cs" />
+        <Compile Include="Comps\CompManAll.cs" />
+        <Compile Include="Comps\CompProperties_AreaTarget.cs" />
+        <Compile Include="Comps\CompProperties_ManAll.cs" />
         <Compile Include="MortarManningPlanner.cs" />
-        <Compile Include="MortarUtility.cs" />
+        <Compile Include="ManningUtility.cs" />
         <Compile Include="Properties\AssemblyInfo.cs"/>
         <Compile Include="RectUtility.cs" />
+        <Compile Include="ReflectedProperty.cs" />
+        <Compile Include="TurretUtility.cs" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
     <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

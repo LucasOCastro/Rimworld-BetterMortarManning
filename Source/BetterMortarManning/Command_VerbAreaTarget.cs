@@ -17,15 +17,10 @@ public class Command_VerbAreaTarget : Command_VerbTarget
                 verb.targetParams,
                 action: b => ConfirmArea(a.Cell, b.Cell, verbs),
                 highlightAction: b => HighlightTargets(a.Cell, b.Cell, verbs),
-                targetValidator: _ => true,
-                onGuiAction: b => DrawArea(a.Cell, b.Cell)
+                targetValidator: _ => true
+                // onGuiAction: b => DrawArea(a.Cell, b.Cell)
             );
         });
-    }
-
-    private static void DrawArea(IntVec3 from, IntVec3 to)
-    {
-        //TODO draw box in gui maybe
     }
 
     private static void ConfirmArea(IntVec3 from, IntVec3 to, List<Command_VerbAreaTarget> group)
@@ -33,10 +28,8 @@ public class Command_VerbAreaTarget : Command_VerbTarget
         var targetCells = GetTargetCells(from, to, group).ToList();
         for (int i = 0; i < group.Count; i++)
         {
-            var targetCell = targetCells[i];
-            var verb = group[i].verb;
-            var turret = (Building_Turret)verb.caster;
-            turret.OrderAttack(new(targetCell));
+            var turret = group[i].verb.caster as Building_Turret;
+            turret?.OrderAttack(new(targetCells[i]));
         }
     }
 
@@ -53,7 +46,7 @@ public class Command_VerbAreaTarget : Command_VerbTarget
     private static IEnumerable<IntVec3> GetTargetCells(IntVec3 from, IntVec3 to, List<Command_VerbAreaTarget> group)
     {
         var rect = RectUtility.FromTo(from, to);
-        return rect.GetGridCells(group.Count);
+        return RectUtility.GetGridCells(rect, group.Count);
     }
     
     public override void ProcessInput(Event ev)

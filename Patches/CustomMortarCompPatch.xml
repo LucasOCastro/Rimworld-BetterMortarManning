@@ -3,7 +3,14 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[comps/li[@Class='CompProperties_Mannable']]/comps</xpath>
 		<value>
-			<li Class="BetterMortarManning.CompProperties_BetterMortar"/>
+			<li Class="BetterMortarManning.Comps.CompProperties_ManAll"/>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[contains(thingClass/text(), 'Building_Turret')]/comps</xpath>
+		<!-- <xpath>Defs/ThingDef[comps/li[@Class='CompProperties_Mannable']]/comps</xpath> -->
+		<value>
+			<li Class="BetterMortarManning.Comps.CompProperties_AreaTarget"/>
 		</value>
 	</Operation>
 </Patch>
