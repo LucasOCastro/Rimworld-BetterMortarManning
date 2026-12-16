@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Reflection;
 
-namespace BetterMortarManning;
+namespace BetterMortarManning.Reflection;
 
 public class ReflectedProperty<TInstance, TValue>(string propertyName)
 {

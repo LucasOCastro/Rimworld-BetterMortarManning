@@ -1,6 +1,4 @@
-﻿using RimWorld;
-
-namespace BetterMortarManning;
+﻿namespace BetterMortarManning.Reflection;
 
 public static class Building_TurretGun_Reflector
 {
