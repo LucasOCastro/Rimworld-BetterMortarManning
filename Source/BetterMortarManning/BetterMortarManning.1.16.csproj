@@ -9,7 +9,7 @@
         <OutputType>Library</OutputType>
         <AppDesignerFolder>Properties</AppDesignerFolder>
         <RootNamespace>BetterMortarManning</RootNamespace>
-        <AssemblyName>BetterMortarManning</AssemblyName>
+        <AssemblyName>BetterMortarManning.1.16</AssemblyName>
         <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
         <FileAlignment>512</FileAlignment>
         <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -58,7 +58,6 @@
         </Reference>
     </ItemGroup>
     <ItemGroup>
-        <Compile Include="Building_TurretGun_Reflector.cs" />
         <Compile Include="Command_VerbAreaTarget.cs" />
         <Compile Include="Comps\CompAreaTarget.cs" />
         <Compile Include="Comps\CompManAll.cs" />
@@ -68,7 +67,8 @@
         <Compile Include="ManningUtility.cs" />
         <Compile Include="Properties\AssemblyInfo.cs"/>
         <Compile Include="RectUtility.cs" />
-        <Compile Include="ReflectedProperty.cs" />
+        <Compile Include="Reflection\Building_TurretGun_Reflector.cs" />
+        <Compile Include="Reflection\ReflectedProperty.cs" />
         <Compile Include="TurretUtility.cs" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>

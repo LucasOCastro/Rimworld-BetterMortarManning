@@ -1,6 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterMortarManning", "BetterMortarManning.csproj", "{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterMortarManning.1.16", "BetterMortarManning.1.16.csproj", "{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterMortarManning.1.17", "BetterMortarManning.1.17.csproj", "{66C223C9-171C-4848-8143-BA490C16A0EC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +14,9 @@ Global
 		{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66C223C9-171C-4848-8143-BA490C16A0EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66C223C9-171C-4848-8143-BA490C16A0EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66C223C9-171C-4848-8143-BA490C16A0EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66C223C9-171C-4848-8143-BA490C16A0EC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
