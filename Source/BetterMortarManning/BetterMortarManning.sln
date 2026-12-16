@@ -1,8 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterMortarManning.1.16", "BetterMortarManning.1.16.csproj", "{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterMortarManning.1.6", "BetterMortarManning.1.6.csproj", "{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterMortarManning.1.17", "BetterMortarManning.1.17.csproj", "{66C223C9-171C-4848-8143-BA490C16A0EC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BetterMortarManning.1.7", "BetterMortarManning.1.7.csproj", "{66C223C9-171C-4848-8143-BA490C16A0EC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

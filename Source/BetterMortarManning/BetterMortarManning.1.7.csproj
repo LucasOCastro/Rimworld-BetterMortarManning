@@ -19,22 +19,22 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+        <RimWorld17Dir Condition="'$(RimWorld17Dir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorld17Dir>
     </PropertyGroup>
 
     <ItemGroup>
         <Reference Include="Assembly-CSharp">
-            <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+            <HintPath>$(RimWorld17Dir)\Assembly-CSharp.dll</HintPath>
             <Private>false</Private>
         </Reference>
 
         <Reference Include="UnityStubs">
-            <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+            <HintPath>$(RimWorld17Dir)\UnityStubs.dll</HintPath>
             <Private>false</Private>
         </Reference>
 
         <Reference Include="Waylith">
-            <HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
+            <HintPath>$(RimWorld17Dir)\Waylith.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
