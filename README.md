@@ -1,5 +1,5 @@
 # Better Mortar Manning
-**Supported versions: 1.5 ~ 1.6**
+**Supported versions: 1.6 ~ 1.7**
 
 For updated info and demonstrations checkout the [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3425681515)
 

@@ -5,11 +5,11 @@
     <PropertyGroup>
         <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
         <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-        <ProjectGuid>{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}</ProjectGuid>
+        <ProjectGuid>{7B2B2315-8868-4636-AF51-E5260AF79F96}</ProjectGuid>
         <OutputType>Library</OutputType>
         <AppDesignerFolder>Properties</AppDesignerFolder>
         <RootNamespace>BetterMortarManning</RootNamespace>
-        <AssemblyName>BetterMortarManning</AssemblyName>
+        <AssemblyName>BetterMortarManning.1.6</AssemblyName>
         <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
         <FileAlignment>512</FileAlignment>
         <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -21,8 +21,8 @@
         <DebugSymbols>true</DebugSymbols>
         <DebugType>embedded</DebugType>
         <Optimize>false</Optimize>
-        <OutputPath>../../Assemblies</OutputPath>
-        <DefineConstants>DEBUG;TRACE</DefineConstants>
+        <OutputPath>../../1.6/Assemblies/</OutputPath>
+        <DefineConstants>DEBUG;TRACE;RIMWORLD_16</DefineConstants>
         <ErrorReport>prompt</ErrorReport>
         <WarningLevel>4</WarningLevel>
     </PropertyGroup>
@@ -30,14 +30,14 @@
         <PlatformTarget>AnyCPU</PlatformTarget>
         <DebugType>none</DebugType>
         <Optimize>true</Optimize>
-        <OutputPath>../../Assemblies\</OutputPath>
-        <DefineConstants>TRACE</DefineConstants>
+        <OutputPath>../../1.6/Assemblies/</OutputPath>
+        <DefineConstants>TRACE;RIMWORLD_16</DefineConstants>
         <ErrorReport>prompt</ErrorReport>
         <WarningLevel>4</WarningLevel>
     </PropertyGroup>
     <ItemGroup>
         <Reference Include="Assembly-CSharp">
-          <HintPath>..\..\..\..\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+          <HintPath>$(RimWorld16Dir)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
           <Private>False</Private>
         </Reference>
         <Reference Include="System"/>
@@ -45,20 +45,19 @@
         <Reference Include="System.Data"/>
         <Reference Include="System.Xml"/>
         <Reference Include="UnityEngine">
-          <HintPath>..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.dll</HintPath>
+          <HintPath>$(RimWorld16Dir)\RimWorldWin64_Data\Managed\UnityEngine.dll</HintPath>
           <Private>False</Private>
         </Reference>
         <Reference Include="UnityEngine.CoreModule">
-          <HintPath>..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+          <HintPath>$(RimWorld16Dir)\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
           <Private>False</Private>
         </Reference>
         <Reference Include="UnityEngine.IMGUIModule">
-          <HintPath>..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+          <HintPath>$(RimWorld16Dir)\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
           <Private>False</Private>
         </Reference>
     </ItemGroup>
     <ItemGroup>
-        <Compile Include="Building_TurretGun_Reflector.cs" />
         <Compile Include="Command_VerbAreaTarget.cs" />
         <Compile Include="Comps\CompAreaTarget.cs" />
         <Compile Include="Comps\CompManAll.cs" />
@@ -68,7 +67,8 @@
         <Compile Include="ManningUtility.cs" />
         <Compile Include="Properties\AssemblyInfo.cs"/>
         <Compile Include="RectUtility.cs" />
-        <Compile Include="ReflectedProperty.cs" />
+        <Compile Include="Reflection\Building_TurretGun_Reflector.cs" />
+        <Compile Include="Reflection\ReflectedProperty.cs" />
         <Compile Include="TurretUtility.cs" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
