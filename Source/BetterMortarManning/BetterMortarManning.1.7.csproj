@@ -16,6 +16,8 @@
 
         <OutputPath>../../1.7/Assemblies/</OutputPath>
         <DebugType>embedded</DebugType>
+
+        <DefineConstants>$(DefineConstants);RIMWORLD_17</DefineConstants>
     </PropertyGroup>
 
     <PropertyGroup>

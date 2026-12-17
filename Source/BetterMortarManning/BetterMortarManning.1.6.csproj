@@ -5,7 +5,7 @@
     <PropertyGroup>
         <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
         <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-        <ProjectGuid>{CE7C6719-EE3F-4BBE-8E29-47F41D8F8FCB}</ProjectGuid>
+        <ProjectGuid>{7B2B2315-8868-4636-AF51-E5260AF79F96}</ProjectGuid>
         <OutputType>Library</OutputType>
         <AppDesignerFolder>Properties</AppDesignerFolder>
         <RootNamespace>BetterMortarManning</RootNamespace>
@@ -21,8 +21,8 @@
         <DebugSymbols>true</DebugSymbols>
         <DebugType>embedded</DebugType>
         <Optimize>false</Optimize>
-        <OutputPath>../../1.5/Assemblies/</OutputPath>
-        <DefineConstants>DEBUG;TRACE</DefineConstants>
+        <OutputPath>../../1.6/Assemblies/</OutputPath>
+        <DefineConstants>DEBUG;TRACE;RIMWORLD_16</DefineConstants>
         <ErrorReport>prompt</ErrorReport>
         <WarningLevel>4</WarningLevel>
     </PropertyGroup>
@@ -30,8 +30,8 @@
         <PlatformTarget>AnyCPU</PlatformTarget>
         <DebugType>none</DebugType>
         <Optimize>true</Optimize>
-        <OutputPath>../../1.5/Assemblies/</OutputPath>
-        <DefineConstants>TRACE</DefineConstants>
+        <OutputPath>../../1.6/Assemblies/</OutputPath>
+        <DefineConstants>TRACE;RIMWORLD_16</DefineConstants>
         <ErrorReport>prompt</ErrorReport>
         <WarningLevel>4</WarningLevel>
     </PropertyGroup>

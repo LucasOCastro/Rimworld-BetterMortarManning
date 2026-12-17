@@ -10,5 +10,6 @@ public class ReflectedProperty<TInstance, TValue>(string propertyName)
         typeof(TInstance).GetProperty(propertyName, BindingFlags.NonPublic | BindingFlags.Instance)
         ?? throw new MissingMemberException(typeof(TInstance).FullName, propertyName);
         
-    public TValue Get(TInstance instance) => (TValue)PropertyInfo.GetValue(instance);
+    public TValue Get(TInstance instance) => 
+        (TValue)(PropertyInfo.GetValue(instance) ?? throw new InvalidOperationException());
 }
