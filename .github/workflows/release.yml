@@ -1,0 +1,45 @@
+﻿
+name: Package release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout release
+        uses: actions/checkout@v6
+
+      - name: Create ZIP
+        shell: bash
+        run: |
+          MOD_NAME="${GITHUB_REPOSITORY##*/}"
+          ZIP_NAME="${MOD_NAME}-${GITHUB_REF_NAME}.zip"
+          STAGING_DIR="/tmp/mod-release"
+
+          mkdir -p "${STAGING_DIR}/${MOD_NAME}"
+
+          rsync -a \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/Source/' \
+            --exclude='/dist/' \
+            --exclude='/.gitignore' \
+            --exclude='/*.sln' \
+            --exclude='/Directory.Build.props' \
+            ./ "${STAGING_DIR}/${MOD_NAME}/"
+
+          cd "${STAGING_DIR}"
+          zip -qr "${GITHUB_WORKSPACE}/${ZIP_NAME}" "${MOD_NAME}"
+
+      - name: Upload ZIP to release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: ${{ github.event.repository.name }}-${{ github.event.release.tag_name }}.zip
