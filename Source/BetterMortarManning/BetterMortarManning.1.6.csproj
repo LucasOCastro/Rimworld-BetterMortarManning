@@ -69,6 +69,11 @@
         <Compile Include="RectUtility.cs" />
         <Compile Include="Reflection\Building_TurretGun_Reflector.cs" />
         <Compile Include="Reflection\ReflectedProperty.cs" />
+        <Compile Include="Testing\ManningUtilityTests.Arrange.cs" />
+        <Compile Include="Testing\ManningUtilityTests.cs" />
+        <Compile Include="Testing\TestAssert.cs" />
+        <Compile Include="Testing\TestCase.cs" />
+        <Compile Include="Testing\Fixture.cs" />
         <Compile Include="TurretUtility.cs" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
