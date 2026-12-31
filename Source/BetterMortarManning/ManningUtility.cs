@@ -8,25 +8,35 @@ public static class ManningUtility
 {
     public static bool PawnCanManTurret(Pawn pawn, CompMannable turret)
     {
-        // TODO test IsColonistPlayerControlled as a possible alternative to hard coded checks
-            
-        // Hard coded mechanoid and ghoul check :(
-        // These are hardcoded when creating the floating menu in Pawn class, so we copy them here.
-        if (pawn.IsColonyMech || pawn.IsGhoul)
+        // Already excludes mechs and ghouls, since IsColonist requires Humanlike and not subhuman
+        if (!pawn.IsColonistPlayerControlled)
+            return false;
+        
+        // Downed or in medical rest or in Deathrest can't man
+        if (pawn.Downed)
+            return false;
+
+        if (!CompMannableManTurretConditions(pawn, turret))
             return false;
          
-        // The rest of the conditions come from CompMannable. I wish they were their own function, but alas...
+        return true;
+    }
+
+    // These are copied straight from CompMannable.CompFloatMenuOptions inline conditions.
+    private static bool CompMannableManTurretConditions(Pawn pawn, CompMannable turret)
+    {
         if (!pawn.RaceProps.ToolUser)
-            return false;
-            
-        if (!pawn.CanReserveAndReach(turret.parent, PathEndMode.InteractionCell, Danger.Deadly))
             return false;
 
         var workType = turret.Props.manWorkType;
         if (workType != WorkTags.None && pawn.WorkTagIsDisabled(workType)) 
             return false;
+        
+        var layers = turret.Props.planetLayerWhitelist;
+        if (!layers.NullOrEmpty() && !layers.Contains(pawn.Map.Tile.LayerDef))
+            return false;
 
-        return true;
+        return pawn.CanReserveAndReach(turret.parent, PathEndMode.InteractionCell, Danger.Deadly);
     }
 
     public static void MakePawnManTurret(Pawn pawn, CompMannable turret)
