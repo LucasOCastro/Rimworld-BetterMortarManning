@@ -21,9 +21,9 @@ public class CompManAll : ThingComp
             yield return MakeGizmo();
     }
 
-    private static Gizmo MakeGizmo()
+    private static Command_Action MakeGizmo()
     {
-        return new Command_Action
+        return new()
         {
             icon = _icon.Texture,
             defaultLabel = "CrazyMalk_CommandManAll".Translate(),
