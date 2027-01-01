@@ -18,34 +18,40 @@ public static class MortarManningPlanner
         if (_lastTick == currentTick)
             return;
         _lastTick = currentTick;
-            
+        
         var busyPawns = HashSetPool<Pawn>.Get()!;
         var successfulMortars = ListPool<CompMannable>.Get()!;
         var failedMortars = ListPool<CompMannable>.Get()!;
         var selectedMortars = ListPool<CompMannable>.Get()!;
-        selectedMortars.AddRange(GetSelectedMortars());
-            
+        
+        foreach (var mortar in GetSelectedMortars())
+        {
+            if (mortar.ManningPawn == null)
+                selectedMortars.Add(mortar);
+            else
+                busyPawns.Add(mortar.ManningPawn);
+        }
+        
         foreach (var mortar in selectedMortars)
         {
             var pawn = GetClosestFreePawnToMortar(mortar, busyPawns);
             if (pawn == null)
             {
-                // TODO why am i checking this here and not outside? Can this allow me to man enemy mortars?
-                if (mortar.parent.Faction == Faction.OfPlayer)
-                    failedMortars.Add(mortar);
+                failedMortars.Add(mortar);
                 continue;
             }
-                
-            if (mortar.parent.Faction == Faction.OfPlayer)
-                successfulMortars.Add(mortar);
-                
+            
+            successfulMortars.Add(mortar);
             busyPawns.Add(pawn);
             ManningUtility.MakePawnManTurret(pawn, mortar);
         }
 
-        NotifySuccess(successfulMortars);
-        NotifyFail(failedMortars);
-        PlaySound(successfulMortars.Count > 0);
+        if (successfulMortars.Count > 0)
+            NotifySuccess(successfulMortars);
+        if (failedMortars.Count > 0)
+            NotifyFail(failedMortars);
+        if (successfulMortars.Count > 0 || failedMortars.Count > 0)
+            PlaySound(successfulMortars.Count > 0);
             
         HashSetPool<Pawn>.Release(busyPawns);
         ListPool<CompMannable>.Release(successfulMortars);
@@ -56,6 +62,7 @@ public static class MortarManningPlanner
     private static IEnumerable<CompMannable> GetSelectedMortars() =>
         Find.Selector.SelectedObjects
             .OfType<ThingWithComps>()
+            .Where(t => t.Faction == Faction.OfPlayer)
             .Select(t => t.GetComp<CompMannable>())
             .Where(m => m != null);
 
