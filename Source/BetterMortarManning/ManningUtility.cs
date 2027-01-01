@@ -1,4 +1,5 @@
-﻿using RimWorld;
+﻿using System.Linq;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -25,18 +26,9 @@ public static class ManningUtility
     // These are copied straight from CompMannable.CompFloatMenuOptions inline conditions.
     private static bool CompMannableManTurretConditions(Pawn pawn, CompMannable turret)
     {
-        if (!pawn.RaceProps.ToolUser)
-            return false;
-
-        var workType = turret.Props.manWorkType;
-        if (workType != WorkTags.None && pawn.WorkTagIsDisabled(workType)) 
-            return false;
-        
-        var layers = turret.Props.planetLayerWhitelist;
-        if (!layers.NullOrEmpty() && !layers.Contains(pawn.Map.Tile.LayerDef))
-            return false;
-
-        return pawn.CanReserveAndReach(turret.parent, PathEndMode.InteractionCell, Danger.Deadly);
+        var optionLabel = "OrderManThing".Translate(turret.parent.LabelShort, turret.parent);
+        var option = turret.CompFloatMenuOptions(pawn).FirstOrDefault(x => x.Label == optionLabel);
+        return option is { Disabled: false };
     }
 
     public static void MakePawnManTurret(Pawn pawn, CompMannable turret)
